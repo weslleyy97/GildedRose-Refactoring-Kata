@@ -128,4 +128,28 @@ public class GildedRoseTest
         Assert.Equal(-1, items[0].SellIn);
         Assert.Equal(12, items[0].Quality);
     }
+
+    [Fact]
+    public void AgedBrie_BeforeSellByDateWithQualityFifty_QualityStaysAtFifty()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Aged Brie", SellIn = 10, Quality = 50 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(9, items[0].SellIn);
+        Assert.Equal(50, items[0].Quality);
+    }
+
+    [Fact]
+    public void AgedBrie_AfterSellByDateWithQualityFortyNine_QualityStopsAtFifty()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Aged Brie", SellIn = -1, Quality = 49 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-2, items[0].SellIn);
+        Assert.Equal(50, items[0].Quality);
+    }
 }
