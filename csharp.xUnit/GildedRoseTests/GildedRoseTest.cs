@@ -14,4 +14,82 @@ public class GildedRoseTest
         app.UpdateQuality();
         Assert.Equal("foo", Items[0].Name);
     }
+
+    [Fact]
+    public void NormalItem_AfterSellByDate_QualityDecreasesByTwoEachDay()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = -1, Quality = 10 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+        Assert.Equal(-2, items[0].SellIn);
+        Assert.Equal(8, items[0].Quality);
+
+        app.UpdateQuality();
+        Assert.Equal(-3, items[0].SellIn);
+        Assert.Equal(6, items[0].Quality);
+    }
+
+    [Fact]
+    public void NormalItem_StartingAtSellInZero_QualityDecreasesByTwo()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = 0, Quality = 10 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-1, items[0].SellIn);
+        Assert.Equal(8, items[0].Quality);
+    }
+
+    [Fact]
+    public void NormalItem_StartingAtSellInOne_QualityDecreasesByOne()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = 1, Quality = 10 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(0, items[0].SellIn);
+        Assert.Equal(9, items[0].Quality);
+    }
+
+    [Fact]
+    public void NormalItem_BeforeSellByDateWithZeroQuality_QualityStaysAtZero()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = 2, Quality = 0 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+        Assert.Equal(1, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+
+        app.UpdateQuality();
+        Assert.Equal(0, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+    }
+
+    [Fact]
+    public void NormalItem_AfterSellByDateWithZeroQuality_QualityStaysAtZero()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = -1, Quality = 0 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-2, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+    }
+
+    [Fact]
+    public void NormalItem_AfterSellByDateWithQualityOne_QualityStopsAtZero()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Normal Item", SellIn = -1, Quality = 1 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-2, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+    }
 }
