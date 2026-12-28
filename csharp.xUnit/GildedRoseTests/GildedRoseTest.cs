@@ -272,4 +272,52 @@ public class GildedRoseTest
         Assert.Equal(4, items[0].SellIn);
         Assert.Equal(50, items[0].Quality);
     }
+
+    [Fact]
+    public void Conjured_BeforeSellByDate_QualityDecreasesByTwo()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Conjured Mana Cake", SellIn = 10, Quality = 10 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(9, items[0].SellIn);
+        Assert.Equal(8, items[0].Quality);
+    }
+
+    [Fact]
+    public void Conjured_BeforeSellByDateWithQualityOne_QualityStopsAtZero()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Conjured Mana Cake", SellIn = 10, Quality = 1 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(9, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+    }
+
+    [Fact]
+    public void Conjured_StartingAtSellInZero_QualityDecreasesByFour()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Conjured Mana Cake", SellIn = 0, Quality = 10 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-1, items[0].SellIn);
+        Assert.Equal(6, items[0].Quality);
+    }
+
+    [Fact]
+    public void Conjured_StartingAtSellInZeroWithQualityThree_QualityStopsAtZero()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Conjured Mana Cake", SellIn = 0, Quality = 3 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-1, items[0].SellIn);
+        Assert.Equal(0, items[0].Quality);
+    }
 }

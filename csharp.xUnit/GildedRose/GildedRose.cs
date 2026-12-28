@@ -23,6 +23,11 @@ public class GildedRose
                     {
                         Items[i].Quality = Items[i].Quality - 1;
                     }
+
+                    if (Items[i].Quality > 0 && Items[i].Name == "Conjured Mana Cake")
+                    {
+                        Items[i].Quality = Items[i].Quality - 1;
+                    }
                 }
             }
             else
@@ -69,6 +74,11 @@ public class GildedRose
                             {
                                 Items[i].Quality = Items[i].Quality - 1;
                             }
+
+                            if (Items[i].Quality > 0 && Items[i].Name == "Conjured Mana Cake")
+                            {
+                                Items[i].Quality = Items[i].Quality - 1;
+                            }   
                         }
                     }
                     else
