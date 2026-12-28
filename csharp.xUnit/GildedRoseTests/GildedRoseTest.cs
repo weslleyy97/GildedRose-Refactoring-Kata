@@ -164,4 +164,16 @@ public class GildedRoseTest
         Assert.Equal(10, items[0].SellIn);
         Assert.Equal(80, items[0].Quality);
     }
+
+    [Fact]
+    public void Sulfuras_AfterSellByDate_SellInAndQualityNeverChange()
+    {
+        IList<Item> items = new List<Item> { new Item { Name = "Sulfuras, Hand of Ragnaros", SellIn = -1, Quality = 80 } };
+        GildedRose app = new GildedRose(items);
+
+        app.UpdateQuality();
+
+        Assert.Equal(-1, items[0].SellIn);
+        Assert.Equal(10, items[0].Quality);
+    }
 }
