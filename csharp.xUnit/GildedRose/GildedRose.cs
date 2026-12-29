@@ -15,65 +15,63 @@ public class GildedRose
     {
         for (var i = 0; i < Items.Count; i++)
         {
-            if (Items[i].Name != "Aged Brie" && Items[i].Name != "Backstage passes to a TAFKAL80ETC concert")
+            if (Items[i].Name == "Sulfuras, Hand of Ragnaros")
             {
-                if (Items[i].Name != "Sulfuras, Hand of Ragnaros")
-                {
-                    DecreaseQuality(Items[i]);
-                }
-
-                if (Items[i].Name == "Conjured Mana Cake")
-                {
-                    DecreaseQuality(Items[i]);
-                }
+                continue;
             }
-            else
+
+            if (Items[i].Name == "Aged Brie")
             {
                 IncreaseQuality(Items[i]);
-                if (Items[i].Name == "Backstage passes to a TAFKAL80ETC concert")
-                {
-                    if (Items[i].SellIn < 11)
-                    {
-                        IncreaseQuality(Items[i]);
-                    }
-                    
-                    if (Items[i].SellIn < 6)
-                    {
-                        IncreaseQuality(Items[i]);
-                    }
-                }
-            }
-
-            if (Items[i].Name != "Sulfuras, Hand of Ragnaros")
-            {
                 DecreaseSellIn(Items[i]);
-            }
-
-            if (Items[i].SellIn < 0)
-            {
-                if (Items[i].Name != "Aged Brie")
-                {
-                    if (Items[i].Name != "Backstage passes to a TAFKAL80ETC concert")
-                    {
-                        if (Items[i].Name != "Sulfuras, Hand of Ragnaros")
-                        {
-                            DecreaseQuality(Items[i]);
-                        }
-
-                        if (Items[i].Name == "Conjured Mana Cake")
-                        {
-                            DecreaseQuality(Items[i]);
-                        }
-                    }
-                    else
-                    {
-                        Items[i].Quality = Items[i].Quality - Items[i].Quality;
-                    }
-                }
-                else
+                if (Items[i].SellIn < 0)
                 {
                     IncreaseQuality(Items[i]);
                 }
+                continue;
+            }
+
+            if (Items[i].Name == "Backstage passes to a TAFKAL80ETC concert")
+            {
+                IncreaseQuality(Items[i]);
+                if (Items[i].SellIn < 11)
+                {
+                    IncreaseQuality(Items[i]);
+                }
+
+                if (Items[i].SellIn < 6)
+                {
+                    IncreaseQuality(Items[i]);
+                }
+                DecreaseSellIn(Items[i]);
+
+                if (Items[i].SellIn < 0)
+                {
+                    Items[i].Quality = Items[i].Quality - Items[i].Quality;
+                }
+
+                continue;
+            }
+
+            if (Items[i].Name == "Conjured Mana Cake")
+            {
+                DecreaseQuality(Items[i]);
+                DecreaseQuality(Items[i]);
+                DecreaseSellIn(Items[i]);
+                if (Items[i].SellIn < 0)
+                {
+                    DecreaseQuality(Items[i]);
+                    DecreaseQuality(Items[i]);
+                }
+                continue;
+            }
+        
+            DecreaseQuality(Items[i]);
+            DecreaseSellIn(Items[i]);
+
+            if (Items[i].SellIn < 0)
+            {
+                DecreaseQuality(Items[i]);
             }
         }
     }
